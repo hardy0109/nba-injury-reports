@@ -1153,5 +1153,49 @@
   "rejected": 0,
   "sha256": "79567c23b9b5b125a8109c0a3a0bbbf40e5c8670ccac87b83606aed7143e4437",
   "fetched_at_utc": "2026-12-07T15:59:23Z"
+ },
+ "2026-12-07T11:00:00": {
+  "report_ts_et": "2026-12-07T11:00:00",
+  "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_11_00AM.pdf",
+  "pdf": "Injury-Report_2026-12-07_11_00AM.pdf",
+  "csv": "Injury-Report_2026-12-07_11_00AM.csv",
+  "csv_path": "state/Injury-Report_2026-12-07_11_00AM.csv",
+  "rows": 43,
+  "rejected": 0,
+  "sha256": "86261510e1ce456fdeb47390f35f8a7085bf03404ef1235690a1ba12df4e307f",
+  "fetched_at_utc": "2026-12-07T16:58:47Z"
+ },
+ "2026-12-07T11:15:00": {
+  "report_ts_et": "2026-12-07T11:15:00",
+  "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_11_15AM.pdf",
+  "pdf": "Injury-Report_2026-12-07_11_15AM.pdf",
+  "csv": "Injury-Report_2026-12-07_11_15AM.csv",
+  "csv_path": "state/Injury-Report_2026-12-07_11_15AM.csv",
+  "rows": 43,
+  "rejected": 0,
+  "sha256": "2eb8f286a77488ec8269f544e8b021e3265503f03c812eb075588701f57b6089",
+  "fetched_at_utc": "2026-12-07T16:58:49Z"
+ },
+ "2026-12-07T11:30:00": {
+  "report_ts_et": "2026-12-07T11:30:00",
+  "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_11_30AM.pdf",
+  "pdf": "Injury-Report_2026-12-07_11_30AM.pdf",
+  "csv": "Injury-Report_2026-12-07_11_30AM.csv",
+  "csv_path": "state/Injury-Report_2026-12-07_11_30AM.csv",
+  "rows": 43,
+  "rejected": 0,
+  "sha256": "6da367ee85f78196ac88858f69b690220decfd81edd29ee8c7248ceee6ca7b12",
+  "fetched_at_utc": "2026-12-07T16:58:49Z"
+ },
+ "2026-12-07T11:45:00": {
+  "report_ts_et": "2026-12-07T11:45:00",
+  "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_11_45AM.pdf",
+  "pdf": "Injury-Report_2026-12-07_11_45AM.pdf",
+  "csv": "Injury-Report_2026-12-07_11_45AM.csv",
+  "csv_path": "state/Injury-Report_2026-12-07_11_45AM.csv",
+  "rows": 43,
+  "rejected": 0,
+  "sha256": "7ae25b253cf04d21f6f1ea071cf2be08737887d2088aebbfd831d3e5882b9984",
+  "fetched_at_utc": "2026-12-07T16:58:50Z"
  }
 }
