@@ -1,15 +1,19 @@
-# Every 15 minutes, all day: fetch every official NBA injury report not saved yet, waiting
-# up to 10 minutes for the current one, and commit the parsed CSVs to reports/<date>/.
+# Every official NBA injury report, every 15 minutes, all day. GitHub starts scheduled runs
+# only about once an hour, so each run stays up for ~an hour: it fetches every report not
+# saved yet, waits (up to 10 minutes) for the current one, commits the parsed CSVs to
+# reports/<date>/, sleeps until the next 15-minute slot and repeats. At the end it starts
+# the next run itself; the hourly schedule is a backup in case that chain ever breaks.
 # Public repo: GitHub-hosted runner minutes are free.
 name: Fetch injury reports
 
 on:
   schedule:
-    - cron: "3,18,33,48 * * * *"   # 3 minutes after each NBA slot; late runs catch up
+    - cron: "3,18,33,48 * * * *"   # backup only: GitHub runs these about hourly
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write     # to start the next run
 
 concurrency:
   group: fetch
@@ -18,7 +22,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,20 +34,32 @@ jobs:
           distribution: temurin
           java-version: "17"
       - run: pip install -r requirements.txt
-      - name: Fetch every new report, waiting for the current one
-        run: python -m fetcher.latest_report --state state --out new
-      - name: Commit the new reports
+      - name: Fetch every report as it comes out, for about an hour
         run: |
-          for f in new/*.csv; do
-            [ -e "$f" ] || continue
-            day=$(basename "$f" | cut -d_ -f2)
-            mkdir -p "reports/$day"
-            mv "$f" "reports/$day/"
-          done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports state
-          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
-          git commit -q -m "Injury reports $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
-          exit 1
+          stop=$(( $(date +%s) + 55*60 ))
+          while true; do
+            python -m fetcher.latest_report --state state --out new || echo "fetch failed, trying again next slot"
+            for f in new/*.csv; do
+              [ -e "$f" ] || continue
+              day=$(basename "$f" | cut -d_ -f2)
+              mkdir -p "reports/$day"
+              mv "$f" "reports/$day/"
+            done
+            rm -rf new
+            git add reports state
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Injury reports $(date -u +%Y-%m-%dT%H:%MZ)"
+              for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+            fi
+            now=$(date +%s)
+            next=$(( (now / 900 + 1) * 900 + 60 ))     # 1 minute after the next NBA slot
+            [ "$next" -gt "$stop" ] && break
+            sleep $(( next - now ))
+          done
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/fetch.yml/dispatches" -f ref=main

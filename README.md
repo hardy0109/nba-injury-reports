@@ -15,3 +15,7 @@ unchanged. Parsing uses [nbainjuries](https://pypi.org/project/nbainjuries/).
 
 Run it yourself: `pip install -r requirements.txt` (needs Java), then
 `python -m fetcher.latest_report --state state --out new`.
+
+The job keeps itself running: each run works for about an hour and then starts the next
+one (the hourly schedule restarts the chain if it ever breaks). To stop it, disable the
+workflow in the Actions tab.
