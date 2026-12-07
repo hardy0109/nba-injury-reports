@@ -1,0 +1,49 @@
+# Every 15 minutes, all day: fetch every official NBA injury report not saved yet, waiting
+# up to 10 minutes for the current one, and commit the parsed CSVs to reports/<date>/.
+# Public repo: GitHub-hosted runner minutes are free.
+name: Fetch injury reports
+
+on:
+  schedule:
+    - cron: "3,18,33,48 * * * *"   # 3 minutes after each NBA slot; late runs catch up
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-java@v4    # the PDF parser (tabula) needs Java
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pip install -r requirements.txt
+      - name: Fetch every new report, waiting for the current one
+        run: python -m fetcher.latest_report --state state --out new
+      - name: Commit the new reports
+        run: |
+          for f in new/*.csv; do
+            [ -e "$f" ] || continue
+            day=$(basename "$f" | cut -d_ -f2)
+            mkdir -p "reports/$day"
+            mv "$f" "reports/$day/"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports state
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "Injury reports $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
