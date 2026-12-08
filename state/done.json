@@ -1538,5 +1538,16 @@
   "rejected": 0,
   "sha256": "29f74e05d780fc9349ff9ee92dbc6f377b7225818d1cd386c78dfbd6847fa203",
   "fetched_at_utc": "2026-12-08T00:31:01Z"
+ },
+ "2026-12-07T19:45:00": {
+  "report_ts_et": "2026-12-07T19:45:00",
+  "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-07_07_45PM.pdf",
+  "pdf": "Injury-Report_2026-12-07_07_45PM.pdf",
+  "csv": "Injury-Report_2026-12-07_07_45PM.csv",
+  "csv_path": "state/Injury-Report_2026-12-07_07_45PM.csv",
+  "rows": 56,
+  "rejected": 0,
+  "sha256": "857d70dd7a6be8547cc34ab0d42d2a946e697ed3bad8a24d6c0ca65b00f96eae",
+  "fetched_at_utc": "2026-12-08T00:46:01Z"
  }
 }
