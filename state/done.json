@@ -1,15 +1,4 @@
 {
- "2026-12-30T16:00:00": {
-  "report_ts_et": "2026-12-30T16:00:00",
-  "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_00PM.pdf",
-  "pdf": "Injury-Report_2026-12-30_04_00PM.pdf",
-  "csv": "Injury-Report_2026-12-30_04_00PM.csv",
-  "csv_path": "state/Injury-Report_2026-12-30_04_00PM.csv",
-  "rows": 75,
-  "rejected": 0,
-  "sha256": "ce9db45f7f7f85b4e269e4969650360e726ccbde14239d9817f16b664e4e22a5",
-  "fetched_at_utc": "2026-12-30T21:01:01Z"
- },
  "2026-12-30T16:15:00": {
   "report_ts_et": "2026-12-30T16:15:00",
   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_04_15PM.pdf",
@@ -2121,5 +2110,16 @@
   "rejected": 0,
   "sha256": "45771e4e1fbefbf15b3f2282c041588ecb35cdcedae2148494a4fd9a03104874",
   "fetched_at_utc": "2027-01-01T21:01:01Z"
+ },
+ "2027-01-01T16:15:00": {
+  "report_ts_et": "2027-01-01T16:15:00",
+  "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_04_15PM.pdf",
+  "pdf": "Injury-Report_2027-01-01_04_15PM.pdf",
+  "csv": "Injury-Report_2027-01-01_04_15PM.csv",
+  "csv_path": "state/Injury-Report_2027-01-01_04_15PM.csv",
+  "rows": 92,
+  "rejected": 0,
+  "sha256": "4b05b23a4bd6daa52f9e87be42756bc20ed4294e0178766b8b24f72250e58efb",
+  "fetched_at_utc": "2027-01-01T21:16:00Z"
  }
 }
